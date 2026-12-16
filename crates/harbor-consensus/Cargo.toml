@@ -1,0 +1,10 @@
+[package]
+name = "harbor-consensus"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ed25519-dalek = "2"
+sha2 = "0.10"

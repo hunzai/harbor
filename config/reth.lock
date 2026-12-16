@@ -1,0 +1,10 @@
+# Pinned official reth release. Edit all five lines together to upgrade, then run scripts/fetch-reth.sh.
+# Source of truth: https://github.com/paradigmxyz/reth/releases (digest shown on each asset;
+# signing key fingerprint is printed in the release notes).
+RETH_VERSION=v2.12.1
+RETH_ASSET=reth-v2.12.1-x86_64-unknown-linux-gnu.tar.gz
+RETH_URL=https://github.com/paradigmxyz/reth/releases/download/v2.12.1/reth-v2.12.1-x86_64-unknown-linux-gnu.tar.gz
+RETH_SHA256=21ebe839da74fe03389a7b178f8d37cdd37c3cade5d4d0ede5e8d89cb49c179c
+RETH_PGP_FINGERPRINT=50FB7CC55B2E8AFA59FE03B7AA5ED56A7FBF253E
+# SHA-256 of the extracted binary (verified at install time from the signed release asset); lets a copy be checked offline
+RETH_BIN_SHA256=9a1e5761c6c8fdea296101fc33b91fb299a6fadba1ba0fafa2acfa64ee9e8c26

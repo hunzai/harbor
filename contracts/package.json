@@ -1,0 +1,8 @@
+{
+  "name": "harbor-contracts",
+  "private": true,
+  "type": "module",
+  "description": "Compiles the Harbor Solidity sources with solc-js. Artifacts are committed, so this is only needed after editing contracts/src.",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "solc": "0.8.39" }
+}

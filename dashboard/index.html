@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Harbor</title>
+<style>
+ body{font:14px system-ui,sans-serif;margin:0;background:#0f1720;color:#dbe4ee}
+ header{padding:14px 22px;background:#16212c;border-bottom:1px solid #243342;display:flex;gap:24px;align-items:baseline}
+ h1{font-size:18px;margin:0} .dim{color:#7f93a8} main{display:grid;grid-template-columns:2fr 1fr;gap:16px;padding:16px 22px}
+ section{background:#16212c;border:1px solid #243342;border-radius:8px;padding:12px 14px} h2{font-size:13px;margin:0 0 8px;color:#9fb3c8;text-transform:uppercase;letter-spacing:.06em}
+ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums} td,th{padding:3px 6px;text-align:right;border-bottom:1px solid #1d2b39} th:first-child,td:first-child{text-align:left}
+ .buy{color:#3ecf8e}.sell{color:#ef6a6a} svg{width:100%;height:260px;background:#101a24;border-radius:6px}
+ .bar{height:12px;display:inline-block;vertical-align:middle} .full{grid-column:1/-1}
+</style></head><body>
+<header><h1>Harbor</h1><span class="dim" id="status">connecting…</span><span class="dim" id="hash"></span></header>
+<main>
+ <section><h2>Price: hidden fair value vs trades, best bid / ask</h2><svg id="chart" viewBox="0 0 800 260" preserveAspectRatio="none"></svg>
+  <div class="dim" id="legend">fair (white) · last trade (yellow) · bid (green) · ask (red)</div></section>
+ <section><h2>Order book (end of run)</h2><table id="book"></table></section>
+ <section><h2>Bot profit by type (hUSD, marked at final fair value)</h2><table id="kinds"></table></section>
+ <section><h2>Recent trades</h2><table id="fills"></table></section>
+ <section class="full"><h2>Latest blocks (live from the chain)</h2><table id="blocks"></table></section>
+</main>
+<script>
+const $=id=>document.getElementById(id), f=(x,d=2)=>x==null?'–':Number(x).toFixed(d);
+async function j(u){const r=await fetch(u);return r.json()}
+function chart(series){
+  const W=800,H=260,P=8,vals=series.flatMap(s=>[s[1],s[2],s[3],s[4]]).filter(v=>v!=null);
+  const lo=Math.min(...vals),hi=Math.max(...vals),n=series.length;
+  const x=i=>P+(W-2*P)*i/Math.max(1,n-1), y=v=>H-P-(H-2*P)*(v-lo)/Math.max(1e-9,hi-lo);
+  const line=(k,c,w)=>{let d='',pen=false;series.forEach((s,i)=>{if(s[k]==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(s[k]).toFixed(1);pen=true});return `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`};
+  $('chart').innerHTML=line(3,'#3ecf8e',1)+line(4,'#ef6a6a',1)+line(2,'#f2c94c',1)+line(1,'#fff',1.6)+`<text x="10" y="16" fill="#7f93a8" font-size="11">${f(hi)}</text><text x="10" y="${H-6}" fill="#7f93a8" font-size="11">${f(lo)}</text>`;
+}
+async function loadReport(){
+  try{const r=await j('/api/report'); if(r.error){$('hash').textContent=r.error;return}
+   $('hash').textContent=`seed ${r.seed} · ${r.blocks} blocks · ${r.trades} trades · trade-log hash ${r.trade_log_hash.slice(0,18)}…`;
+   chart(r.series);
+   $('book').innerHTML='<tr><th>price</th><th>lots</th></tr>'+r.book.asks.slice().reverse().map(a=>`<tr class="sell"><td>${f(a[0])}</td><td>${a[1]}</td></tr>`).join('')+r.book.bids.map(a=>`<tr class="buy"><td>${f(a[0])}</td><td>${a[1]}</td></tr>`).join('');
+   const m=Math.max(...r.pnl_by_kind.map(k=>Math.abs(k.pnl_hUSD)),1);
+   $('kinds').innerHTML='<tr><th>type</th><th>fills</th><th>profit</th><th></th></tr>'+r.pnl_by_kind.map(k=>`<tr><td>${k.kind}</td><td>${k.fills}</td><td class="${k.pnl_hUSD>=0?'buy':'sell'}">${f(k.pnl_hUSD,0)}</td><td><span class="bar" style="width:${60*Math.abs(k.pnl_hUSD)/m}px;background:${k.pnl_hUSD>=0?'#3ecf8e':'#ef6a6a'}"></span></td></tr>`).join('');
+   $('fills').innerHTML='<tr><th>block</th><th>side</th><th>price</th><th>lots</th></tr>'+r.recent_fills.slice(0,14).map(x=>`<tr><td>${x.block}</td><td class="${x.side}">${x.side}</td><td>${f(x.price)}</td><td>${x.lots}</td></tr>`).join('');
+  }catch(e){$('hash').textContent='report error: '+e}
+}
+async function loadBlocks(){
+  try{const b=await j('/api/blocks'); if(b.error){$('status').textContent='chain: '+b.error;return}
+   $('status').textContent=`chain head ${b.head}`;
+   $('blocks').innerHTML='<tr><th>#</th><th>time</th><th>txs</th><th>gas used</th><th>hash</th></tr>'+b.blocks.map(x=>`<tr><td>${x.number}</td><td>${new Date(x.timestamp*1000).toISOString().slice(11,19)}</td><td>${x.txs}</td><td>${x.gasUsed}</td><td class="dim">${x.hash.slice(0,18)}…</td></tr>`).join('');
+  }catch(e){$('status').textContent='chain unreachable'}
+}
+loadReport(); loadBlocks(); setInterval(loadBlocks,1000);
+</script></body></html>

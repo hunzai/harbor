@@ -1,0 +1,13 @@
+/data/
+/target/
+/tools/
+/dist/
+/vendor/
+*.log
+.env
+.env.*
+*.jwt
+jwt.hex
+*.key
+*.pem
+node_modules/

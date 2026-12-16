@@ -1,0 +1,95 @@
+{
+  "alloc": {
+    "0x13b0cf708a581eb8f1f1183d792d24123cdbf419": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x1a8a61a45007db28eb4788552e85e12c2f0c91b1": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x1b7e6407aff7f2301624b0f68700e33d1741fcfc": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x1dd9a7c51674fc8c707a83b3e59c740b60e19cbc": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x2848f6c583613297315ed7fdda616581b501e4c0": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x2fa735520bf8c0ed0556b6874efa30c655036312": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x40893bef6587d23c26c8ec51682ee8f62f695fea": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x49617101cd50ca55ec913820474e8af61f80c4f0": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x5881157bc5f583058f4540b6f0345bf759bbd6dd": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x652279c07a67dd03cb85a82b5fa4577c7c715b54": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x7db396fe6c110ee6b836ce21c3b420dd6e8479c7": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x82102f7d63a4ae82773559ed03055cb067676a2c": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x8694ff999672a634228b5a23a36d657e28b3c985": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0x89422f14bfa7ce2705388bee0b54ebee4bbdb39a": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0xa6ca3c900f1491c1a24b74ae07557b9d25b6e60d": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0xc6a0b22629f4273c6bafdad73ae821a4522fc3fd": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0xe661997fe7ae91e7ae7b79e193b3182d8661f587": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0xf458dccd7e06ca71425f2f479b00aa6c0254cd09": {
+      "balance": "0xd3c21bcecceda1000000"
+    },
+    "0xfab832faa5425b88da02c08e3758082d0a320b17": {
+      "balance": "0xd3c21bcecceda1000000"
+    }
+  },
+  "baseFeePerGas": "0x3b9aca00",
+  "blobGasUsed": "0x0",
+  "coinbase": "0x0000000000000000000000000000000000000000",
+  "config": {
+    "berlinBlock": 0,
+    "blobSchedule": {
+      "cancun": {
+        "baseFeeUpdateFraction": 3338477,
+        "max": 6,
+        "target": 3
+      }
+    },
+    "byzantiumBlock": 0,
+    "cancunTime": 0,
+    "chainId": 77001,
+    "constantinopleBlock": 0,
+    "eip150Block": 0,
+    "eip155Block": 0,
+    "eip158Block": 0,
+    "homesteadBlock": 0,
+    "istanbulBlock": 0,
+    "londonBlock": 0,
+    "petersburgBlock": 0,
+    "shanghaiTime": 0,
+    "terminalTotalDifficulty": 0,
+    "terminalTotalDifficultyPassed": true
+  },
+  "difficulty": "0x0",
+  "excessBlobGas": "0x0",
+  "extraData": "0x686172626f72",
+  "gasLimit": "0x1c9c380",
+  "mixHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+  "nonce": "0x0",
+  "timestamp": "0x6b49d200"
+}

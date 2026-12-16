@@ -1,0 +1,16 @@
+[package]
+name = "harbor-cluster"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+harbor-consensus = { path = "../harbor-consensus" }
+harbor-engine = { path = "../harbor-engine" }
+serde_json.workspace = true
+hex.workspace = true
+
+[dev-dependencies]
+tempfile = "3"
+sha2 = "0.10"
